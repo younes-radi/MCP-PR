@@ -1,44 +1,101 @@
-# PR Agent MCP Server
+# PR Agent Workflow Server
 
-A FastMCP server that provides intelligent tools for analyzing git changes and suggesting appropriate PR templates for Claude Desktop.
+A comprehensive MCP (Model Context Protocol) server for PR management and real-time CI/CD monitoring through GitHub Actions webhooks.
 
-## Features
+## 🌟 Features
 
-🔍 **analyze_file_changes** - Grabs all the changes (file diffs, statistics, commit messages)  
-📋 **get_pr_templates** - Shows Claude the 7 templates to choose from  
-🎯 **suggest_template** - Claude picks the best template (smart choice!)
+### Version 2.0 - Real-time CI/CD Monitoring!
 
-## Available Templates
+**Core Features:**
+- 🔍 **Git Repository Analysis** - Complete diff analysis with file changes and commit history
+- 📋 **PR Template Management** - 7 professional templates for different PR types
+- 🎯 **Smart Template Suggestions** - AI-powered template recommendations
+- 🚀 **GitHub Actions Monitoring** - Real-time webhook event tracking
+- 📊 **CI/CD Workflow Analysis** - Monitor build status, failures, and success rates
+- 📝 **MCP Prompts** - Structured workflows for common development tasks
+- 🏗️ **Modular Architecture** - Clean, maintainable, and extensible codebase
 
-- **Bug Fix** - For fixing bugs and issues
-- **Feature** - For new features and enhancements
-- **Documentation** - For documentation updates
-- **Refactor** - For code refactoring and cleanup
-- **Test** - For test updates and additions
-- **Performance** - For performance improvements and optimizations
-- **Security** - For security updates and fixes
+### Available Tools (5)
 
-## Installation
+1. **analyze_file_changes** - Analyze git repository changes with diffs and statistics
+2. **get_pr_templates** - List all 7 available PR templates
+3. **suggest_template** - Get intelligent template recommendations
+4. **get_recent_actions_events** 🆕 - Retrieve GitHub Actions events from webhook storage
+5. **get_workflow_status** 🆕 - Analyze workflow runs and identify failures
 
-1. Install dependencies using uv (recommended) or pip:
+### Available Prompts (4) 🆕
+
+1. **analyze_ci_failures** - Step-by-step CI/CD failure investigation guide
+2. **deployment_status_report** - Professional deployment status report template
+3. **comprehensive_pr_review** - Complete PR review combining code + CI analysis
+4. **troubleshoot_failed_workflow** - Systematic workflow debugging methodology
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.10+
+- Git
+- Claude Desktop
+- Cloudflare Tunnel (for webhook exposure)
+
+### Installation
 
 ```bash
-# Using uv (recommended)
+# 1. Install dependencies
 uv sync
+# or: pip install -e .
 
-# Or using pip
-pip install -e .
+# 2. Configure environment
+cp .env.example .env
+# Edit .env with your settings
+
+# 3. Start all servers
+.\start-servers.ps1
 ```
 
-2. Test the server locally:
+### Test MCP Server
 
 ```bash
-# Using uv
-uv run server.py
+# Test with MCP dev mode
+mcp dev server.py
 
-# Or directly with python
+# Or run directly
 python server.py
 ```
+
+## 📖 Documentation
+
+- **[Complete Setup Guide](docs/SETUP.md)** - Full installation and configuration
+- **[Testing Webhooks](docs/TESTING_WEBHOOK.md)** - Test webhook integration end-to-end
+- **[API Reference](docs/API.md)** - Detailed tool and prompt documentation
+- **[Full Documentation](docs/README.md)** - Architecture and best practices
+
+## 🏗️ Architecture
+
+```
+PR Agent Workflow Server/
+├── src/
+│   ├── config.py              # Centralized configuration
+│   ├── webhook_server.py      # GitHub webhook listener (HTTP)
+│   ├── tools/                 # MCP tools
+│   │   ├── git_tools.py       # Git analysis
+│   │   ├── template_tools.py  # PR templates
+│   │   └── ci_tools.py        # CI/CD monitoring
+│   └── prompts/               # MCP prompts
+│       └── ci_prompts.py      # Workflow patterns
+├── templates/                 # 7 PR templates
+├── docs/                      # Documentation
+├── tests/                     # Test suites
+├── server.py                  # Main MCP server (stdio)
+└── github_events.json         # Event storage (auto-generated)
+```
+
+**Two-Server Design:**
+1. **MCP Server** (stdio) - Communicates with Claude Desktop
+2. **Webhook Server** (HTTP:8080) - Receives GitHub Actions events
+
+Data Flow: `GitHub → Webhook → github_events.json → MCP Tools → Claude`
 
 ## Claude Desktop Configuration
 

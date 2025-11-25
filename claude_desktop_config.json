@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pr-agent": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\younes.radi\\MCP_Course\\mcp-pr\\PR Agent Workflow Server\\server.py"
+      ]
+    }
+  }
+}
